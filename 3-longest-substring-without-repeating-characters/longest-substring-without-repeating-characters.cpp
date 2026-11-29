@@ -3,15 +3,15 @@ public:
 
     int lengthOfLongestSubstring(string s) {
         int n = s.size(), m = 0, i = 0;
-        unordered_set<char> set;
+        int freq[256] = {0};
 
         for (int j = 0; j < n; j++) {
-            while (set.count(s[j])) {
-                set.erase(s[i]);
+            while (freq[s[j]]) {
+                freq[s[i]]--;
                 i++;
             }
 
-            set.insert(s[j]);
+            freq[s[j]]++;
 
             m = max(m, j - i + 1);
         }
