@@ -12,16 +12,16 @@ public:
         return sum;
     }
     bool isHappy(int n) {
-        unordered_set<int> s;
+        unordered_map<int, int> mp;
 
         while (true) {
             if (n == 1) return true;
 
             n = square(n);
 
-            if (s.count(n) == 1) return false;
+            if (mp[n] >= 1) return false;
 
-            s.insert(n);
+            mp[n]++;
         }
 
         return true;
