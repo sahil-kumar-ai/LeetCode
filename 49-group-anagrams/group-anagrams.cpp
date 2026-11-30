@@ -8,7 +8,7 @@ public:
         string word = "";
 
         for (int i = 0; i < 26; i++) {
-            if (freq[i]) word += string(freq[i], i + 'a');
+            if (freq[i] >= 1) word += string(freq[i], i + 'a');
         }
 
         return word;
