@@ -1,37 +1,29 @@
 class Solution {
 public:
+    bool isPal (string& s, int l, int r) {
+        while ( r >= l) {
+            if (s[l] != s[r]) return false;
+            
+            r--; l++;
+        }
+
+        return true;
+    }
+
     string longestPalindrome(string s) {
-        int n = s.size();
-        int start = 0, len = 0;
+        int ma = INT_MIN, start = -1;
 
-        for(int i = 0; i < n; i++) {
-
-            // odd length
-            int l = i, r = i;
-
-            while(l >= 0 && r < n && s[l] == s[r]) {
-                if(r - l + 1 > len) {
-                    start = l;
-                    len = r - l + 1;
+        for (int i = 0; i < s.size(); i++) {
+            for (int j = i; j < s.size(); j++) {
+                if (isPal(s, i, j)) {
+                    if (j - i + 1 > ma) {
+                        ma = j - i + 1;
+                        start = i;
+                    }
                 }
-                l--;
-                r++;
-            }
-
-            // even length
-            l = i;
-            r = i + 1;
-
-            while(l >= 0 && r < n && s[l] == s[r]) {
-                if(r - l + 1 > len) {
-                    start = l;
-                    len = r - l + 1;
-                }
-                l--;
-                r++;
             }
         }
 
-        return s.substr(start, len);
+        return s.substr(start, ma);
     }
 };
