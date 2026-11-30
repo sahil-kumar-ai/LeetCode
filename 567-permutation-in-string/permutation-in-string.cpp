@@ -1,7 +1,6 @@
 class Solution {
 public:
     bool isSameFreq (int freq1[], int freq2[]) {
-
         for (int i = 0; i < 26; i++) {
             if (freq1[i] != freq2[i]) return false;
         }
@@ -25,7 +24,7 @@ public:
                 winIdx++; idx++;
             }
 
-            if (isSameFreq(freq, freq2)) return true;
+            if (isSameFreq(freq, freq2) == true) return true;
         }
 
         return false;
