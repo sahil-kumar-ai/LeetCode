@@ -5,11 +5,11 @@ public:
 
         unordered_map<string, vector<string>> mp;
 
-        for (int i = 0; i < strs.size(); i++) {
-            string temp = strs[i];
+        for (string s : strs) {
+            string temp = s;
             sort(temp.begin(), temp.end());
 
-            mp[temp].push_back(strs[i]);
+            mp[temp].push_back(s);
         }
 
         for (auto it : mp) {
