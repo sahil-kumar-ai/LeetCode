@@ -15,11 +15,9 @@ public:
 
         for (int i = 0; i < s.size(); i++) {
             for (int j = i; j < s.size(); j++) {
-                if (isPal(s, i, j)) {
-                    if (j - i + 1 > ma) {
-                        ma = j - i + 1;
-                        start = i;
-                    }
+                if (isPal(s, i, j) && (j - i + 1 > ma)) {
+                    ma = j - i + 1;
+                    start = i;
                 }
             }
         }
