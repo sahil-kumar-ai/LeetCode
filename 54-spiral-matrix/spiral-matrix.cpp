@@ -1,34 +1,28 @@
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        int top = 0, bottom = matrix.size()-1, left = 0 , right = matrix[0].size()-1;
-        vector <int> spiral;
-        while (top <= bottom && left <= right){
-            for (int i = left ; i <= right ; i ++){
-                spiral.push_back(matrix[top][i]);
-            }
-            top += 1;
+        int left = 0, top =0;
+        int bottom = matrix.size() - 1, right = matrix[0].size() - 1;
 
-            for (int j = top; j <= bottom ; j++){
-                spiral.push_back(matrix[j][right]);
-            }
-            right -= 1;
+        vector<int> ans;
 
+        while (left <= right && bottom >= top) {
+            for (int i = left; i <= right; i++) ans.push_back(matrix[top][i]);
+            top++;
 
-            if (top <= bottom){
-            for (int k = right; k >= left; k--){
-                spiral.push_back(matrix[bottom][k]);
-            }
-            bottom -= 1;
+            for (int i = top; i <= bottom; i++) ans.push_back(matrix[i][right]);
+            right--;
 
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--) ans.push_back(matrix[bottom][i]);
+                bottom--;
             }
-            if (left <= right){
-            for (int l = bottom; l >= top; l--){
-                spiral.push_back(matrix[l][left]);
+
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--) ans.push_back(matrix[i][left]);
+                left++;
             }
-            left += 1;
-            }
-        }
-        return spiral;
+        } 
+        return ans;
     }
 };
