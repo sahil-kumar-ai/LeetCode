@@ -19,7 +19,7 @@ public:
 
             n = square(n);
 
-            if (mp[n] >= 1) return false;
+            if (mp[n]) return false;
 
             mp[n]++;
         }
