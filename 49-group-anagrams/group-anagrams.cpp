@@ -11,6 +11,8 @@ public:
             if (freq[i] >= 1) word += string(freq[i], i + 'a');
         }
 
+        cout << word << " ";
+
         return word;
     }
 
