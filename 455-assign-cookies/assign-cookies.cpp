@@ -10,8 +10,9 @@ public:
         while (n > l && m > r) {
             if (g[l] <= s[r]) {
                 l++;
-                r++;
-            } else r++;
+            }
+            
+            r++;
         }
 
         return l;
