@@ -6,13 +6,12 @@ public:
         for (int num : bills) {
             if (num == 5) five++;
             else if (num == 10) {
-                if (five){
+                if (five) {
                     five--; ten++;
-                }
-                else return false;
+                } else return false;
             } else {
-                if (ten && five) {
-                    ten--; five--;
+                if (five && ten) {
+                    five--; ten--;
                 } else if (five >= 3) five -= 3;
                 else return false;
             }
