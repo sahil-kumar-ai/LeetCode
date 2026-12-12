@@ -9,9 +9,9 @@ public:
         }
 
         for (int i = 0; i < n; i++) {
-            int complement = target - nums[i];
-            if (numMap.count(complement) && numMap[complement] != i) {
-                return {i, numMap[complement]};
+            int idx = target - nums[i];
+            if (numMap[idx] && numMap[idx] != i) {
+                return {i, numMap[idx]};
             }
         }
 
