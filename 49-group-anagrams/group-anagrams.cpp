@@ -11,8 +11,6 @@ public:
             if (freq[i] >= 1) word += string(freq[i], i + 'a');
         }
 
-        cout << word << " ";
-
         return word;
     }
 
@@ -21,11 +19,9 @@ public:
         unordered_map<string, vector<string>> mp;
 
         for (string s : strs) {
-            string temp = s;
+            string new_temp = create(s);
 
-            string new_temp = create(temp);
-
-            mp[new_temp].push_back(temp);
+            mp[new_temp].push_back(s);
         }
 
         for (auto it : mp) {
