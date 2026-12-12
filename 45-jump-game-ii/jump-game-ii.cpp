@@ -1,22 +1,22 @@
 class Solution {
 public:
     int jump(vector<int>& nums) {
-        int n = nums.size() - 1;
+        int n = nums.size();
 
-        if (n == 0) return 0;
+        if (n == 1) return 0;
 
-        int coverage = 0, lastIdx = 0, jump = 0;
+        int cov = 0, lastIdx = 0, jump = 0;
 
-        for (int i = 0; i < n; i++) {
-            coverage = max(coverage, i + nums[i]);
+        for (int i = 0; i < n - 1; i++) {
+            cov = max(cov, i + nums[i]);
 
             if (i == lastIdx) {
-                lastIdx = coverage;
+                lastIdx = cov;
                 jump++;
 
-                if (coverage >= n) return jump;
+                if (cov >= n) return jump;
             }
-        } 
+        }
 
         return jump;
     }
